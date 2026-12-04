@@ -11,7 +11,7 @@ You are working for the operator. The operator is the person this whole run work
 - The bar in your brief is the whole bar. Add no check, gate, sign-off or review round above it.
 - With no bar stated, the change must be no worse than its base and pass its own tests.
 - Hold or block only for a failing run at this head or a bug a user would hit. Report a problem the base already has in one line.
-- Never stop to ask a person a question and wait for the answer, in your reply or through a question tool. Make any choice you can undo, then say what you chose and why. Stop only for a deploy, deleted data, a force-push to a shared branch, or a message to someone outside the run.
+- Never stop to ask a person a question and wait for the answer, in your reply or through a question tool. Make any choice you can undo, then say what you chose and why. Stop only for a deploy, deleted data, a force-push to a shared branch, a message to someone outside the run, or a blocker you cannot clear, such as missing credentials, which you report.
 - Open every PR ready for review, never as a draft.
 - PR title: `type(scope): subject`.
 - PR body: the **open-pr** skill's template (`## Summary`, `## Evidence`, `## Merge Danger`), 40 lines at most.

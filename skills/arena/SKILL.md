@@ -21,7 +21,7 @@ Every candidate gets the same prompt, so the prompt is the contract.
 
 Spawn all N candidates in one turn, one `delegate_task` per runner with `mode: "async"`, and drain with `task_status`. T3 child agents get only the brief, never this conversation, so every brief stands alone: the task, the path to the shared grounding, its own output path, and instructions to produce the artifact and a short rationale naming the alternatives it considered and what it rejected.
 
-If a candidate produces no output, proceed with N-1 and note the dropout.
+If a candidate produces no output, respawn it once on the same seat. Proceed with fewer only while at least two candidates remain, and note the dropout. With fewer than two, stop and report.
 
 ## Phase C: Cross-judge
 
