@@ -37,6 +37,7 @@ Swap in the real paths, skills, and done checks. Informal wording works.
 
 - `/interrogate the whole branch, but skeptically. don't change anything yet. no nitpicks unless it's a real bug or regression.` Read the dismissals too.
 - `/no-prose <dir or repo>` audits agent-facing markdown, encodes enforceable rules in code and lints, and prunes the rest by blinded ablation.
+- `/create-formal-verification-skill prove <property> holds in <module>, even when <steps> interleave or retry.` After merges or refactors in that code: `/maintain-formal-verification-skill`.
 - `/swarm check every package under <dir> against its check script. one worker per package. one report.`
 - `/p3-mode open the pr. small ordered commits, evidence in the description.`
 - `/p3-mode babysit this pr. get it green.` It arms `watch_pull_request` and wakes on CI, comments, or conflicts. For status only: `/p3-mode check on pr <number>. anything outstanding?`
