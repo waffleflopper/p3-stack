@@ -45,7 +45,7 @@ The program runs `skills/p3-mode/playbooks/<execution playbook>.md`. <Who merges
 - [ ] Run the repo's lint and typecheck once before the PR-facing push. Push with hooks on.
 - [ ] Run the **unslop** skill before each commit and the **no-comments** skill before review.
 - [ ] Triage every Bugbot and security-reviewer comment per `../references/bugbot-triage.md`.
-- [ ] Rebase onto current trunk (a stacked PR onto its parent branch) before the code-ready report and babysit. Keep that merge base in fix rounds. Rebase again only at merge prep, on a `git merge-tree` conflict with trunk, on a CI failure that comes from a change on trunk, or when trunk lands a known concurrent change to the same files.
+- [ ] Rebase onto current trunk (a stacked PR onto its parent branch) before the code-ready report and babysit. Keep that merge base in fix rounds. Rebase again only at merge prep, on a `git merge-tree` conflict with trunk, on a CI failure that comes from a change on trunk, or when trunk lands a known concurrent change to the same files. A stacked PR also restacks whenever its parent's head changes.
 
 ### Verdict and merge, for every PR
 - [ ] At the code-ready head SHA, run the full swarm per `skills/swarm/SKILL.md`. Size each later check per `playbooks/autopilot-full.md` step 4. One gates lane. The ten live lanes from the PR's **Verify, live** block. The perf lane from its **Verify, perf** block. Two or more audit lanes, each with its own focus, that read the diff and the receipts and distrust the PR body. The root audits the receipts in the merge-ready report before the verdict.
@@ -95,7 +95,7 @@ Each live lane is a delegated worker at the PR head. Use `t3_thread_launch` with
 **Merge.**
 - [ ] Root's clean verdict at the exact head SHA.
 - [ ] Bugbot triage done.
-- [ ] Rebased onto current trunk (a stacked PR onto its parent branch) after the verdict, patch-id unchanged.
+- [ ] Rebased onto current trunk after the verdict, patch-id unchanged (merging PRs only; a stacked PR is handed off, not merged).
 - [ ] <The owner squash-merges its own PR, or the root appends it to the base-branch stack and the operator lands it bottom-up.>
 
 ## Close the program
