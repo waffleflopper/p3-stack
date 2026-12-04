@@ -90,7 +90,7 @@ The qualifiers do real work. "don't change anything yet" keeps it read-only, and
 /create-formal-verification-skill the retry queue. a message must never be delivered twice.
 ```
 
-You get one property checked in every case within a stated scope, a counterexample in your code's terms if the code already breaks it, and a project skill the next agent runs on any change to that code.
+You get one property checked in every case within a stated scope (or, where no verifier runs on your language, tested on generated inputs, and the handoff says which), a counterexample in your code's terms if the code already breaks it, and a project skill the next agent runs on any change to that code.
 
 ## Vet a number before you post it
 
