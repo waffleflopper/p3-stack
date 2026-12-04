@@ -57,6 +57,16 @@ It reads recent commits, reverts, review comments, and comments that explain wor
 
 Run it with no argument and it finds the classes from history on its own. `/reflect` and `/correct` split the work. `/reflect` improves skills from one session. `/correct` changes the repo so a mistake class can't come back. Pair it with `/architect` when the fix is a new boundary. [Run many programs in parallel](./07-overnight.md#run-many-programs-in-parallel) has a prompt that does both across a whole repo.
 
+## Prune agent-facing prose with `/no-prose`
+
+```text
+/no-prose
+```
+
+[`/no-prose`](../../skills/no-prose/SKILL.md) audits unstructured agent-facing markdown in scope (`AGENTS.md`, `CLAUDE.md`, `.agents/skills/**`, `.claude/skills/**`, and architecture docs), encodes mechanically enforceable claims as code, types, lints, or tests, and deletes claims that code or existing checks already enforce. If prose survives, it runs a 3-arm blinded ablation following the [Eval playbook](../../skills/p3-mode/playbooks/eval.md) and deletes any text that misses the pre-registered prune bar.
+
+`/correct` and `/no-prose` split the work. `/correct` starts from recurring agent mistakes and encodes fixes. `/no-prose` audits existing docs, rules, and skills top-down and deletes prose that fails blinded ablation.
+
 ## Author a focused skill
 
 When you already know the workflow you want to capture:

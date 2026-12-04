@@ -7,6 +7,7 @@ Swap in the real paths, skills, and done checks. Informal wording works.
 - `/p3-mode read <thread>. restate the underlying issue in your own words, in plain english.`
 - `/in-your-own-words <long or messy ask>`
 - `/sharpen <the prompt you're about to send>`
+- `/reframe <what you're building, in your own words>`
 - `/show-me how <flow> moves through <modules>.`
 - `/p3-mode investigate why <symptom>. give me what we know, what data you used, and your best hypotheses. don't change any code yet.`
 - `use /how to understand <subsystem>. then use /why to find out why it broke recently.`
@@ -35,6 +36,7 @@ Swap in the real paths, skills, and done checks. Informal wording works.
 ## Review and ship
 
 - `/interrogate the whole branch, but skeptically. don't change anything yet. no nitpicks unless it's a real bug or regression.` Read the dismissals too.
+- `/no-prose <dir or repo>` audits agent-facing markdown, encodes enforceable rules in code and lints, and prunes the rest by blinded ablation.
 - `/swarm check every package under <dir> against its check script. one worker per package. one report.`
 - `/p3-mode open the pr. small ordered commits, evidence in the description.`
 - `/p3-mode babysit this pr. get it green.` It arms `watch_pull_request` and wakes on CI, comments, or conflicts. For status only: `/p3-mode check on pr <number>. anything outstanding?`
