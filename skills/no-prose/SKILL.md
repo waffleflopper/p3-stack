@@ -42,5 +42,5 @@ Follow the [Eval playbook](../p3-mode/playbooks/eval.md) of the **p3-mode** skil
 
 1. Report the scorecard across Conditions A, B, and C with medians, replicate spreads, probe pass rates, and byte sizes before and after.
 2. List every doc and skill that was never opened, every leak or blinding defect found in transcripts or artifacts, and every case where extra text helped or hurt.
-3. Delete every doc, rule, or skill that fails the pre-registered prune rule. Never rationalize keeping prose that missed the bar.
+3. Delete every doc, rule, or skill that fails the pre-registered prune rule. Never rationalize keeping prose that missed the bar. Three exceptions: guardrails Step 2 keeps stay until enforcing code exists, text the chosen tasks never exercise is untested rather than failed, and a run with a leak or blinding defect does not count, so rerun it isolated before deciding.
 4. Convert every recurring failure mode seen across replicates into a test, type, or lint instead of adding new prose.
