@@ -64,7 +64,7 @@ Correct the log, not the story. The audit never edits or removes a row, even an 
 
 ## Cross-model review of the trail
 
-Before handing back, spawn a reviewer with `delegate_task` (`mode: "async"`, drained with `task_status`) on a different provider or model family from the one that did the work, resolved through `orchestrator_capabilities`; never hardcode a slug. Self-review is not a substitute. Its brief stands alone (T3 child agents get only the brief, never this conversation) and says read-only: inspect only, no writes.
+Before handing back, spawn a reviewer with `delegate_task` (`mode: "async"`, drained with `task_status`) on another vendor's model than the one that did the work, resolved through `orchestrator_capabilities`; never hardcode a slug. The vendor is the model's maker, so Fable counts as Claude. Self-review is not a substitute. If no other vendor's model is available, say so in the reply instead of naming a reviewer. Its brief stands alone (T3 child agents get only the brief, never this conversation) and says read-only: inspect only, no writes.
 
 The reviewer reads the audit trail and the run's transcript with `t3_thread_read`, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky.
 
@@ -73,7 +73,7 @@ The reviewer reads the audit trail and the run's transcript with `t3_thread_read
 - Choices that look risky in hindsight (premature, scope-creeping, papering over a symptom).
 - Gaps the user would otherwise miss on a casual skim.
 
-Every reply for a run that produced a trail ends with an "Attention" section. Lead with the reviewer's model on its own line (`reviewed by <model>`), then list each flag pointing to specific rows or moments. "No flags" is a valid value. The model name is not.
+Every reply for a run that produced a trail ends with an "Attention" section. Lead with the reviewer's model on its own line (`reviewed by <model>`, or `no independent reviewer available` when no other vendor's model was), then list each flag pointing to specific rows or moments. "No flags" is a valid value. The model name is not.
 
 ## Reviewing the trail
 
