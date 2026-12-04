@@ -16,7 +16,7 @@ This file maps questions to the skills and guide pages that hold the answers. Th
 
 Infer the need from the message and the conversation. A named situation, such as "which skill reviews a PR?", goes straight to its section. If the need is still unclear, ask one multiple-choice question with these options, then answer only the section they pick: get set up, start a task with `/p3-mode`, pick a skill for a situation, fix a run that went wrong, or make p3-stack my own.
 
-Check the state that changes the answer, and mention it only when it does. No `p3-models.md` in the project root or at `~/.agents/p3-models.md` means `/setup-p3` hasn't run for this user, so every role uses its default model. No `verify-*` skill or other app harness in the project means agents have no scripted way to drive the app; mention `/create-verification-skill` when the question is about proving a change works.
+Check the state that changes the answer, and mention it only when it does. No `p3-models.md` in the project root or at `~/.agents/p3-models.md` means `/setup-p3` hasn't run for this user, so every role uses its default model. No `verify-*` skill or other app harness in the project means agents have no scripted way to drive the app; mention `/create-verification-skill` when the question is about proving a change works. No formal verification skill in the project means agents have no scripted way to check a property past what tests reach, unless CI already runs a model checker or prover. Mention `/create-formal-verification-skill` when the question is about a race, an invariant, or another case tests rarely hit. When one exists and the code it covers changed after the commit it records as last in sync, mention `/maintain-formal-verification-skill` if the question touches that code.
 
 When the model file is missing and it matters, ask whether the user wants to pick the models p3-stack uses now. It matters when the user is new, the question is about setup or cost, or the answer depends on which models run. Ask at most once per session. If the need is also unclear, ask both questions together. Offer two choices:
 
@@ -26,7 +26,7 @@ When the model file is missing and it matters, ask whether the user wants to pic
 ## Get set up
 
 1. Install by cloning the repo and running `./install.sh`. It links every skill into `~/.agents/skills/` and each Claude config dir, and installs the hooks that keep `/p3-mode` on in every enabled Claude and Codex instance; `./install.sh --project /path/to/repo` targets a project's `.agents/skills/` instead. Rerun it after adding a provider instance.
-2. Run [`/setup-p3`](../setup-p3/SKILL.md). It asks which models to use, each with a reasoning level, resolves them against `orchestrator_capabilities`, maps a role to each from that pool, and writes `p3-models.md` to the project root or `~/.agents/p3-models.md`. The file applies to new sessions.
+2. Run [`/setup-p3`](../setup-p3/SKILL.md). It asks which models to use, each with a reasoning level, resolves them against `orchestrator_capabilities`, maps a role to each from that pool, and writes `p3-models.md` to the project root or `~/.agents/p3-models.md`. The file applies to new sessions. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.
 3. Start a real task with `/p3-mode`, a goal, and a check that can pass or fail.
 
 Installing changes nothing until the user invokes a skill. Only `/setup-p3` loads from the user's words. The [README](../../README.md) and [guide page 1](../../docs/guide/01-setup.md) have the details. Offer to word their first prompt with them, per [`references/prompting.md`](references/prompting.md).
@@ -71,6 +71,9 @@ The default answer is `/p3-mode`, which runs most of the others when its steps n
 | Hear the last reply again in plain words | [`/bro`](../bro/SKILL.md) |
 | Give agents a scripted way to drive the app and prove behavior | [`/create-verification-skill`](../create-verification-skill/SKILL.md) |
 | Bring a verification skill and its feature map back in line with the app | [`/maintain-verification-skill`](../maintain-verification-skill/SKILL.md) |
+| Formally verify a race, invariant, or other property that tests rarely reach | [`/create-formal-verification-skill`](../create-formal-verification-skill/SKILL.md) |
+| Bring a formal verification back in line after the code it covers changed, and learn whether a failure is drift or a bug | [`/maintain-formal-verification-skill`](../maintain-formal-verification-skill/SKILL.md) |
+| Show a TLA+ model or a Lean 4 proof as Mermaid charts, with the shortest path to each rule break or unproven gap | [`/statechart`](../statechart/SKILL.md) |
 | Find what to work on next, with a copy-paste prompt for each item | [`/whats-next`](../whats-next/SKILL.md) |
 | Take a finished change all the way to a merged PR without them | `$ship-it` / [`/ship-it`](../ship-it/SKILL.md) |
 | Take a change to a merged PR unattended ("full send") | [`/full-send`](../full-send/SKILL.md) |
