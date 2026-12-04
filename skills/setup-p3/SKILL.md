@@ -32,8 +32,8 @@ Call `orchestrator_capabilities`. It lists the provider instances and models you
 Fill every role from the pool alone. On a re-run, keep each role whose value is still in the pool. Otherwise recommend:
 
 - `feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`, `judgment and prose`: the strongest entry other than Fable, at xhigh when the pool has it.
-- `swarm workers`: the same model one step lower, or the fast strong coder. Trivial mechanical edits and verification also run here.
-- `arena runners`, `interrogate reviewers`: one entry per model family in the pool, up to three. A family is one maker's model line, so Opus and Sonnet are one, and Fable is its own. For `arena cross-judge pool`, list entries from at least two vendors (the model's maker, so Fable counts as Claude), favoring vendors the user does not usually run parent threads on. If the pool holds one vendor, list it anyway and tell the user arena will skip its cross-judge.
+- `swarm workers`: the same model one step lower, or the fast strong coder. Trivial mechanical edits and verification also run here, unless a playbook asks for a verifier from a different family than the worker's, as Orchestrate does.
+- `arena runners`, `interrogate reviewers`: one entry per model family in the pool, up to three. A family is one maker's model line, so Opus and Sonnet are one, and Fable is its own. For `arena cross-judge pool`, list entries from at least two vendors (the model's maker, so Fable counts as Claude), favoring vendors the user does not usually run parent threads on. If the pool holds one vendor, list it anyway and tell the user arena skips its cross-judge whenever the parent thread runs on that vendor.
 
 Fable fills only panel roles. Outside a panel it runs only when the user names it for the task, or after two runs of the same brief on the role's model fail their check. Difficulty alone never qualifies.
 
