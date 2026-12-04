@@ -31,7 +31,7 @@ Follow the [Eval playbook](../p3-mode/playbooks/eval.md) of the **p3-mode** skil
 
 1. Pick 1 or 2 representative real tasks from the repository, each with an objective rubric and automated stress or probe tests.
 2. Pre-register the prune rule before running any arm. For example, drop the larger text set unless its median beats the smaller set by at least 2 points with no probe regressions.
-3. Run 3 fresh isolated replicates per condition on clean commits that differ only in the text under test:
+3. Run 3 fresh isolated replicates per condition on clean commits that differ only in the text under test. User-level skill directories such as `~/.agents/skills/` and `~/.claude/skills/` still load into every run, so give each run a provider home with only its assigned skills, and confirm from its activity what it loaded before you trust its score:
    - Condition A has the full current instructions and skills.
    - Condition B has domain-only instructions.
    - Condition C has minimal root instructions only, with zero skills and zero extra docs.
