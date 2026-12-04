@@ -71,16 +71,16 @@ Before the skill hands back its summary, it audits the log against the thread wi
 
 The contract above drives one task to one finish condition. Some nights hold more, a queue of independent changes or a whole program. Three playbooks scale the same trust up. Each one arms event wakes on your go: finished workers, PR changes, and a stall watcher that only calls in when a lane goes quiet. The run doesn't depend on the agent remembering to check, and a quiet night costs no tokens.
 
-[Autopilot-full](../../skills/p3-mode/playbooks/autopilot-full.md) runs a queue of independent PRs to merged. Each PR gets one owner, a `delegate_task` child that carries it from build through merge, and no owner merges on its own verdict. A swarm of fresh verifiers starts a round at the owner's code-ready head and again at every later push that changes the patch. Only a clean verdict on the patch that merges authorizes the merge:
+[Autopilot-full](../../skills/p3-mode/playbooks/autopilot-full.md) runs a queue of independent PRs to merged. Each PR gets one owner, a `delegate_task` child that carries it from build through merge, and no owner merges on its own verdict. A swarm of fresh verifiers checks the owner's code-ready head, and each later push that changes the patch gets a check sized to the change. Only a clean verdict on the patch that merges authorizes the merge:
 
 ```text
 /p3-mode full autopilot on this queue. each item is independent. i want them merged by morning.
 ```
 
-[Autopilot-stack](../../skills/p3-mode/playbooks/autopilot-stack.md) runs the same owner loop but ships nothing. You wake up to one linear base-branch stack with a verifier's verdict on every link, and you review and land it yourself. Every layer is registered with `link_pull_request` as it joins, so `list_thread_pull_requests` shows the stack bottom to top. Pick it over Autopilot-full when the changes are coupled, or when you want your own eyes on the work before anything merges:
+[Autopilot-stack](../../skills/p3-mode/playbooks/autopilot-stack.md) is Autopilot-full without the merge. You wake up to verified PRs, each with its verdict, and you review and land them yourself. A PR stacks only on a PR it builds on, and every layer is registered with `link_pull_request`, so `list_thread_pull_requests` shows each stack bottom to top. Pick it over Autopilot-full when you want your own eyes on the work before anything merges:
 
 ```text
-/p3-mode autopilot these five changes but stack them, don't ship. i'll land the stack in the morning.
+/p3-mode autopilot these five changes, but don't merge. i'll land them in the morning.
 ```
 
 [Orchestrate](../../skills/p3-mode/playbooks/orchestrate.md) is for a program that outlives any single agent: multi-day, many stacked PRs, fleets of delegated workers under one standing coordinator thread. The coordinator authors briefs, drains what its workers finish, keeps the lowest unmerged PR green, and never writes code itself. Its bookkeeping is plain files it keeps by hand under `orchestrate/<project-slug>/`: standing orders, a unit table, the merge frontier, a verification ledger, and a status page regenerated from those tables. It's deliberately heavy machinery. If one agent could finish the work in a session, the playbook itself routes you back to the overnight contract above:
@@ -97,7 +97,7 @@ node skills/p3-mode/scripts/check-plan.mjs docs/<program>-plan.md
 
 ## Run many programs in parallel
 
-Give each body of work its own standing coordinator thread, such as a feature, a migration, a perf push, or a tech-debt cleanup. Launch it with `t3_thread_launch` and a worktree `workspaceStrategy` so it owns its checkout. Several can run side by side. The coordinator doesn't write code. It directs workers: `delegate_task` children for most units, and its own `t3_thread_launch` threads for a worker that needs its own worktree or branch. That's the shape the Orchestrate playbook expects. Start your prompts to the coordinator with `/p3-mode`, and the workers it spawns follow the playbooks. Every brief stands alone, because a T3 child gets only its brief, never the coordinator's context.
+Give each body of work its own standing coordinator thread, such as a feature, a migration, a perf push, or a tech-debt cleanup. Launch it with `t3_thread_launch` and a worktree `workspaceStrategy` so it owns its checkout. Several can run side by side. The coordinator doesn't write code. It directs workers: `delegate_task` children for most units, and its own `t3_thread_launch` threads for a worker that needs its own worktree or branch. That's the shape the Orchestrate playbook expects. Start your prompts to the coordinator with `/p3-mode`, and the workers it spawns follow the playbooks. Each agent it starts reads [`agents/p3-agent.md`](../../agents/p3-agent.md) first, so workers hold to the brief's bar, decide reversible calls instead of asking you, and open PRs ready for review. Every brief stands alone, because a T3 child gets only its brief, never the coordinator's context.
 
 A few habits help:
 

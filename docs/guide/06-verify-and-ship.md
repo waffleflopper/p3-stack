@@ -131,7 +131,7 @@ A counterexample in model terms convinces you. The PM or designer who owns the b
 /p3-mode open the pr. small ordered commits, evidence in the description.
 ```
 
-The [Opening a PR playbook](../../skills/p3-mode/playbooks/opening-a-pr.md) works from a worktree, rebases the work into small ordered commits, cleans the diff, unslops the prose, links every PR with `link_pull_request`, and returns the PR link. Five narrow PRs beat one fat one, and stacked follow-ups beat a growing branch.
+The [Opening a PR playbook](../../skills/p3-mode/playbooks/opening-a-pr.md) works from a worktree, rebases the work into small landable commits, cleans the diff, writes a one-minute briefing as the body with the [`/open-pr`](../../skills/open-pr/SKILL.md) template, opens the PR ready, and links every PR with `link_pull_request`. Stacked follow-ups beat a growing branch.
 
 ## Drive the PR to merge-ready with Babysit
 
@@ -141,7 +141,7 @@ An open PR starts collecting blockers immediately. Checks fail, reviewers commen
 /p3-mode babysit this pr. get it green.
 ```
 
-Babysit arms `watch_pull_request` and ends the turn. T3 wakes the thread when checks finish, a comment lands, or the branch conflicts, so nothing polls. On each wake it takes blockers in order: conflicts, then review threads, then CI. Every known fix batches into one push, so the checks restart once instead of after every fix. The comment triage is skeptical, because humans and bots file real catches and noise in the same list. A real finding gets a fix, and noise gets dismissed with the disproof posted on the thread. When all you want is status, ask smaller and Babysit answers in one pass without arming the watch:
+Babysit arms `watch_pull_request` and ends the turn. T3 wakes the thread when checks finish, a comment lands, or the branch conflicts, so nothing polls. On each wake it takes blockers in order: conflicts, then review threads, then CI. It never rebases or force-pushes. A conflict or a stale base comes back to you with the branch that needs the rebase. The comment triage is skeptical, because humans and bots file real catches and noise in the same list. A real finding gets a fix, and noise gets dismissed with the disproof posted on the thread. When all you want is status, ask smaller and Babysit answers in one pass without arming the watch:
 
 ```text
 /p3-mode check on pr 123. anything outstanding?

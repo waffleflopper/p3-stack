@@ -26,13 +26,13 @@ Run:
 /setup-p3
 ```
 
-[`/setup-p3`](../../skills/setup-p3/SKILL.md) asks which models, each with a reasoning level, p3-stack may use. Plain language ("Opus 5.5 High", "GPT Sol 6.1 XHigh", "DeepSeek V4.1 Flash Max") or exact ids are both fine. That list is the pool. Every model setup writes comes from it. It never substitutes a model you did not name.
+[`/setup-p3`](../../skills/setup-p3/SKILL.md) asks which models, each with a reasoning level, p3-stack may use. Plain language ("Opus 5.5 High", "GPT Sol 6.1 XHigh", "DeepSeek V4.1 Flash High") or exact ids are both fine. That list is the pool. Every model setup writes comes from it. It never substitutes a model you did not name.
 
 It resolves each pool entry against `orchestrator_capabilities` to an exact provider instance, model id, and reasoning option, and shows you the resolved list. It asks only about entries that are ambiguous (the same model under two provider instances, two close versions) or that match nothing.
 
-Then it maps every role (code delegates, judgment, the review panels) from the pool and recommends a split: the strongest entry for judgment, prose, and the hardest tasks; a fast strong coder for the code roles, explorers, investigators, and swarm; panels spread across distinct providers in the pool. Change any role you want. It writes `p3-models.md`, a small file every p3-stack skill reads, either in the project root or at `~/.agents/p3-models.md`. Readers check the project root first, else `~/.agents/p3-models.md`. Each entry reads `<providerInstanceId>/<model> (<effort>)`, plus any pinned options such as `serviceTier=default`, which keeps a model out of fast mode. The file records the pool, so a rerun starts from it and keeps each role whose value is still in the pool.
+Then it maps every role (code delegates, judgment, the review panels) from the pool and recommends a split: the strongest entry other than Fable, at `xhigh`, for code, prose, and judgment; the same model one step lower, or a fast strong coder, for swarm workers; panels spread across up to three model families in the pool. No role runs above `xhigh`. Outside a review panel, Fable runs only when you name it for a task or after two runs of the same brief fail their check. Change any role you want. It writes `p3-models.md`, a small file every p3-stack skill reads, either in the project root or at `~/.agents/p3-models.md`. Readers check the project root first, else `~/.agents/p3-models.md`. Each entry reads `<providerInstanceId>/<model> (<effort>)`, plus any pinned options such as `serviceTier=default`, which keeps a model out of fast mode. The file records the pool, so a rerun starts from it and keeps each role whose value is still in the pool.
 
-You only override what you care about. A role with no line keeps the skill's default. To restore a default, delete that role's line.
+You only override what you care about. A role with no line keeps the skill's default. To restore a default, delete that role's line. A rerun drops the lines of roles p3-stack retired and tells you which it dropped.
 
 You might be wondering how to run a role on whatever model the thread already uses. Set it to `inherit-parent` and p3-stack omits the model in `delegate_task`, so the child runs on the parent thread's model. For a panel role the value is a list, and one `delegate_task` runs per entry, so the list length sets the panel size. Setup also configures `swarm workers`, the default model for every `/swarm` worker unless a race names a model for each arm.
 
@@ -65,7 +65,7 @@ Pick something real but small, and describe it the way you'd describe it to a co
 /p3-mode add a --json flag to this command. text output stays byte-identical. verify both.
 ```
 
-Watch the todo list. Its first items are the matched playbook's steps copied in, the [Feature playbook](../../skills/p3-mode/playbooks/feature.md) for this prompt. If `/p3-mode` skips a step, the step stays in the list with `skip: <reason>`, so you can see what it chose not to do.
+Watch the todo list. Its first items are the matched playbook's steps copied in, the [Feature playbook](../../skills/p3-mode/playbooks/feature.md) for this prompt.
 
 From here you can type normal follow-ups. `/p3-mode` stays on for the rest of the thread, through compaction and resume, until you send `/p3-mode off`. A new thread starts without it.
 

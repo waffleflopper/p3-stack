@@ -56,7 +56,7 @@ In context, that's enough. [`/tdd`](../../skills/tdd/SKILL.md) writes the smalle
 
 ## Clean before you commit
 
-The [Opening a PR playbook](../../skills/p3-mode/playbooks/opening-a-pr.md) runs [`/unslop`](../../skills/unslop/SKILL.md) over the diff before each commit. It writes the PR title, PR description, and commit bodies with [`/technical-writing`](../../skills/technical-writing/SKILL.md), then applies `/unslop` to them too. PR bodies follow the [`/open-pr`](../../skills/open-pr/SKILL.md) template: a Summary visual, before-and-after Evidence, and Merge Danger.
+The [Opening a PR playbook](../../skills/p3-mode/playbooks/opening-a-pr.md) runs [`/unslop`](../../skills/unslop/SKILL.md) over the diff before each commit, and `/p3-mode` writes the PR title, PR description, and commit bodies with [`/technical-writing`](../../skills/technical-writing/SKILL.md), then applies `/unslop` to them too. PR bodies follow the [`/open-pr`](../../skills/open-pr/SKILL.md) template: a Summary visual, before-and-after Evidence, and Merge Danger.
 
 For prose, `/unslop` takes a target and any extra rules you have:
 
